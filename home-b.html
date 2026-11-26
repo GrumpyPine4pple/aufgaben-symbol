@@ -21,7 +21,16 @@ p{margin:0;color:var(--muted);font-size:.9rem}
 </style></head><body><main>
 <img src="home-b-512.png" alt="Symbol B: Vier Kacheln">
 <h1>Aufgaben-Zentrale auf den Home-Bildschirm</h1>
-<a href="home-b.mobileconfig">Symbol laden</a>
+<a id="laden" href="home-b.mobileconfig">Symbol laden</a>
+<script>
+// GitHub Pages liefert die Datei ohne den Typ für Profile; Safari erkennt sie so nicht sicher. Darum mit dem richtigen
+// Typ neu verpacken. Klappt das nicht, lädt der Link die Datei; in der App Dateien antippen wirkt genauso.
+document.getElementById("laden").addEventListener("click", async e => {
+  try { e.preventDefault(); const r = await fetch(e.currentTarget.href);
+    location.href = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "application/x-apple-aspen-config" })); }
+  catch { location.href = "home-b.mobileconfig"; }
+});
+</script>
 <ol><li>Oben auf „Symbol laden“ tippen, dann „Erlauben“ und „Schließen“.</li>
 <li>Einstellungen öffnen, ganz oben „Profil geladen“ tippen.</li>
 <li>Rechts oben „Installieren“, Code des iPhones eingeben, noch zweimal „Installieren“, dann „Fertig“.</li>
