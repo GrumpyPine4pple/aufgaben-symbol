@@ -2,7 +2,7 @@
   "name": "Aufgaben-Zentrale",
   "short_name": "Aufgaben",
   "start_url": "home-d.html#los",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#213954",
   "theme_color": "#213954",
   "icons": [
