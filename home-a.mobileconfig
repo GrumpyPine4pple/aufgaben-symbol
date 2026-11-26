@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>com.apple.webClip.managed</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadIdentifier</key><string>de.orthoplace.aufgaben-zentrale.symbol.webclip</string>
+      <key>PayloadUUID</key><string>8BBBE1A4-6BC3-5377-83B1-594227C13915</string>
+      <key>PayloadDisplayName</key><string>Aufgaben-Zentrale</string>
+      <key>Label</key><string>Aufgaben</string>
+      <key>URL</key><string>https://claude.ai/artifact/15iNZZM6a1f89rPp13J3uQ</string>
+      <key>FullScreen</key><true/>
+      <key>IgnoreManifestScope</key><true/>
+      <key>IsRemovable</key><true/>
+      <key>Precomposed</key><true/>
+      <key>Icon</key><data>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</data>
+    </dict>
+  </array>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadIdentifier</key><string>de.orthoplace.aufgaben-zentrale.symbol</string>
+  <key>PayloadUUID</key><string>BD01D208-7087-5570-88A4-9A2D7A337908</string>
+  <key>PayloadDisplayName</key><string>Symbol Aufgaben-Zentrale (A)</string>
+  <key>PayloadDescription</key><string>Legt die Aufgaben-Zentrale mit eigenem Symbol auf den Home-Bildschirm. Enthält nur Symbol und Adresse.</string>
+  <key>PayloadOrganization</key><string>orthoplace</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+</dict>
+</plist>

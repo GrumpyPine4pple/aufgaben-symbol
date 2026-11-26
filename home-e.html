@@ -2,23 +2,9 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aufgaben</title>
-<meta name="apple-mobile-web-app-title" content="Aufgaben">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#213954">
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" href="home-e-180.png">
 <link rel="icon" type="image/png" href="home-e-512.png">
-<link rel="manifest" href="home-e.webmanifest">
-<script>
-// Als Web-App (David, 26.11.2026: „Ich möchte schon weiterhin das App-Feeling haben“): eigenes Fenster ohne Safari-
-// Leisten. Die Web-App hat am iPhone eigene Anmeldedaten, darum beim ersten Öffnen einmal bei Claude anmelden.
-// Beim ersten Besuch hängt die Seite „#los“ an ihre Adresse; „Zum Home-Bildschirm“ merkt sich diese Adresse, und vom
-// Symbol aus geht es gleich weiter.
-if (location.hash === "#los") location.replace("https://claude.ai/artifact/15iNZZM6a1f89rPp13J3uQ");
-else history.replaceState(null, "", "#los");
-</script>
 <style>
 @font-face{font-family:"DM Sans";src:url("schrift.ttf") format("truetype");font-weight:100 1000;font-display:swap}
 :root{--db:#213954;--fb:#a8dbeb;--gruen:#b9d36c;--bg:#f2f4f6;--fg:#213954;--muted:#4d6176;--surface:#fff}
@@ -35,10 +21,12 @@ p{margin:0;color:var(--muted);font-size:.9rem}
 </style></head><body><main>
 <img src="home-e-512.png" alt="Symbol E: Der Schalter">
 <h1>Aufgaben-Zentrale auf den Home-Bildschirm</h1>
-<ol><li>Unten in der Leiste auf Teilen tippen (Viereck mit Pfeil nach oben).</li>
-<li>„Zum Home-Bildschirm“ wählen.</li><li>Schalter „Als Web-App öffnen“ eingeschaltet lassen.</li><li>Oben rechts „Hinzufügen“ tippen.</li>
-<li>Beim ersten Öffnen vom Home-Bildschirm einmal bei Claude anmelden; danach bleibt es angemeldet.</li></ol>
-<p>Danach öffnet dieses Symbol gleich die Aufgaben-Zentrale. Ein älteres Symbol kannst du löschen.</p>
+<a href="home-e.mobileconfig">Symbol laden</a>
+<ol><li>Oben auf „Symbol laden“ tippen, dann „Erlauben“ und „Schließen“.</li>
+<li>Einstellungen öffnen, ganz oben „Profil geladen“ tippen.</li>
+<li>Rechts oben „Installieren“, Code des iPhones eingeben, noch zweimal „Installieren“, dann „Fertig“.</li>
+<li>Das neue Symbol „Aufgaben“ antippen und einmal bei Claude anmelden.</li></ol>
+<p>Das Symbol öffnet die Aufgaben-Zentrale ohne Browser-Leisten, wie die bisherige Web-App. Die alte mit dem
+Symbol von Claude kannst du danach löschen. Ein anderes Symbol ersetzt dieses, es gibt nie zwei.</p>
 <p>Am Rechner: Die Verknüpfung „Aufgaben-Zentrale“ mit diesem Symbol legt Claude auf den Schreibtisch.</p>
-<a href="https://claude.ai/artifact/15iNZZM6a1f89rPp13J3uQ">Jetzt die Aufgaben-Zentrale öffnen</a>
 </main></body></html>
