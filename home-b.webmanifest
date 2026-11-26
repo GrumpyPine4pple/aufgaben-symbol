@@ -1,0 +1,20 @@
+{
+  "name": "Aufgaben-Zentrale",
+  "short_name": "Aufgaben",
+  "start_url": "home-b.html#los",
+  "display": "browser",
+  "background_color": "#213954",
+  "theme_color": "#213954",
+  "icons": [
+    {
+      "src": "home-b-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "home-b-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
