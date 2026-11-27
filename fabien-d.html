@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aufgaben</title>
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="home-d-180.png">
+<link rel="icon" type="image/png" href="home-d-512.png">
+<style>
+@font-face{font-family:"DM Sans";src:url("schrift.ttf") format("truetype");font-weight:100 1000;font-display:swap}
+:root{--db:#213954;--fb:#a8dbeb;--gruen:#b9d36c;--bg:#f2f4f6;--fg:#213954;--muted:#4d6176;--surface:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1824;--fg:#eef3f8;--muted:#b4c2d0;--surface:#17263a;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "DM Sans",Arial,sans-serif;
+  padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+img{width:120px;height:120px;border-radius:22.5%;box-shadow:0 2px 8px rgba(14,24,36,.3)}
+h1{margin:0;font-size:1.5rem}
+ol{margin:0;padding:16px 16px 16px 36px;text-align:left;background:var(--surface);border-radius:14px;display:flex;flex-direction:column;gap:6px;align-self:stretch}
+a{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--db);color:#fff;font-weight:700;text-decoration:none}
+@media (prefers-color-scheme:dark){a{background:var(--fb);color:var(--db)}}
+p{margin:0;color:var(--muted);font-size:.9rem}
+</style></head><body><main>
+<img src="home-d-512.png" alt="Symbol D: Großer Haken">
+<h1>Aufgaben-Zentrale auf den Home-Bildschirm</h1>
+<a id="laden" href="fabien-d.mobileconfig">Symbol laden</a>
+<script>
+// GitHub Pages liefert die Datei ohne den Typ für Profile; Safari erkennt sie so nicht sicher. Darum mit dem richtigen
+// Typ neu verpacken. Klappt das nicht, lädt der Link die Datei; in der App Dateien antippen wirkt genauso.
+document.getElementById("laden").addEventListener("click", async e => {
+  try { e.preventDefault(); const r = await fetch(e.currentTarget.href);
+    location.href = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "application/x-apple-aspen-config" })); }
+  catch { location.href = "fabien-d.mobileconfig"; }
+});
+</script>
+<ol><li>Oben auf „Symbol laden“ tippen, dann „Erlauben“ und „Schließen“.</li>
+<li>Einstellungen öffnen, ganz oben „Profil geladen“ tippen.</li>
+<li>Rechts oben „Installieren“, Code des iPhones eingeben, noch zweimal „Installieren“, dann „Fertig“.</li>
+<li>Das neue Symbol „Aufgaben“ antippen und einmal bei Claude anmelden.</li></ol>
+<p>Das Symbol öffnet die Aufgaben-Zentrale ohne Browser-Leisten, wie die bisherige Web-App. Die alte mit dem
+Symbol von Claude kannst du danach löschen. Ein anderes Symbol ersetzt dieses, es gibt nie zwei.</p>
+</main></body></html>
