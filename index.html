@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aufgaben</title>
+<title>Obeya</title>
 <meta name="robots" content="noindex">
-<link rel="apple-touch-icon" href="home-e-180.png">
-<link rel="icon" type="image/png" href="home-e-512.png">
+<link rel="apple-touch-icon" href="home-obeya-180.png">
+<link rel="icon" type="image/png" href="home-obeya-512.png">
 <style>
 @font-face{font-family:"DM Sans";src:url("schrift.ttf") format("truetype");font-weight:100 1000;font-display:swap}
 :root{--db:#213954;--fb:#a8dbeb;--gruen:#b9d36c;--bg:#f2f4f6;--fg:#213954;--muted:#4d6176;--surface:#fff}
@@ -19,23 +19,23 @@ a{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--db
 @media (prefers-color-scheme:dark){a{background:var(--fb);color:var(--db)}}
 p{margin:0;color:var(--muted);font-size:.9rem}
 </style></head><body><main>
-<img src="home-e-512.png" alt="Symbol E: Der Schalter">
-<h1>Aufgaben-Zentrale auf den Home-Bildschirm</h1>
-<a id="laden" href="home-e.mobileconfig">Symbol laden</a>
+<img src="home-obeya-512.png" alt="Symbol OBEYA: Obeya">
+<h1>Obeya auf den Home-Bildschirm</h1>
+<a id="laden" href="home-obeya.mobileconfig">Symbol laden</a>
 <script>
 // GitHub Pages liefert die Datei ohne den Typ für Profile; Safari erkennt sie so nicht sicher. Darum mit dem richtigen
 // Typ neu verpacken. Klappt das nicht, lädt der Link die Datei; in der App Dateien antippen wirkt genauso.
 document.getElementById("laden").addEventListener("click", async e => {
   try { e.preventDefault(); const r = await fetch(e.currentTarget.href);
     location.href = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "application/x-apple-aspen-config" })); }
-  catch { location.href = "home-e.mobileconfig"; }
+  catch { location.href = "home-obeya.mobileconfig"; }
 });
 </script>
 <ol><li>Oben auf „Symbol laden“ tippen, dann „Erlauben“ und „Schließen“.</li>
 <li>Einstellungen öffnen, ganz oben „Profil geladen“ tippen.</li>
 <li>Rechts oben „Installieren“, Code des iPhones eingeben, noch zweimal „Installieren“, dann „Fertig“.</li>
-<li>Das neue Symbol „Aufgaben“ antippen und einmal bei Claude anmelden.</li></ol>
-<p>Das Symbol öffnet die Aufgaben-Zentrale ohne Browser-Leisten, wie die bisherige Web-App. Die alte mit dem
+<li>Das neue Symbol „Obeya“ antippen und einmal bei Claude anmelden.</li></ol>
+<p>Das Symbol öffnet Obeya ohne Browser-Leisten, wie die bisherige Web-App. Die alte mit dem
 Symbol von Claude kannst du danach löschen. Ein anderes Symbol ersetzt dieses, es gibt nie zwei.</p>
-<p>Am Rechner: Die Verknüpfung „Aufgaben-Zentrale“ mit diesem Symbol legt Claude auf den Schreibtisch.</p>
+<p>Am Rechner: Die Verknüpfung „${f.name}“ mit diesem Symbol legt Claude auf den Schreibtisch.</p>
 </main></body></html>

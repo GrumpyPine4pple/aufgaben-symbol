@@ -24,7 +24,7 @@
   <key>PayloadIdentifier</key><string>de.orthoplace.aufgaben-zentrale-fabien.symbol</string>
   <key>PayloadUUID</key><string>463BD059-6EB8-53C9-80A1-8850D810FE19</string>
   <key>PayloadDisplayName</key><string>Symbol Aufgaben-Zentrale (E)</string>
-  <key>PayloadDescription</key><string>Legt die Aufgaben-Zentrale mit eigenem Symbol auf den Home-Bildschirm. Enthält nur Symbol und Adresse.</string>
+  <key>PayloadDescription</key><string>Legt Aufgaben-Zentrale mit eigenem Symbol auf den Home-Bildschirm. Enthält nur Symbol und Adresse.</string>
   <key>PayloadOrganization</key><string>orthoplace</string>
   <key>PayloadRemovalDisallowed</key><false/>
 </dict>
