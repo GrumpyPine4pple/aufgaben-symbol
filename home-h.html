@@ -28,14 +28,18 @@ p{margin:0;color:var(--muted);font-size:.9rem}
 .geraete button{flex:1 1 0;min-width:0;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--fg);font:700 16px "DM Sans",Arial,sans-serif;cursor:pointer;transition:flex-grow .25s}
 .geraete button[aria-selected="true"]{flex-grow:2.4;background:var(--db);color:#fff;cursor:default}
 @media (prefers-color-scheme:dark){.geraete button[aria-selected="true"]{background:var(--fb);color:var(--db)}}
-@media (max-width:420px){.geraete button{font-size:15px;padding:0 6px}}
+/* Symbol in jedem Reiter, die Schrift nur am gewählten (David, 30.11.2026, wie bei den Bereichen in Obeya) */
+.geraete button{display:flex;align-items:center;justify-content:center;gap:8px}
+.geraete .sym{font-size:22px;line-height:1;display:grid;place-items:center}
+.geraete .sym svg{width:20px;height:20px;display:block}
+.geraete button[aria-selected="false"] .text{display:none}
 .geraete button:focus-visible{outline:2px solid var(--fb);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.geraete button{transition:none}}
 </style></head><body><nav class="zurueck-leiste"><a class="zurueck" href="https://claude.ai/artifact/15iNZZM6a1f89rPp13J3uQ">‹ Zurück zu Obeya</a></nav>
 <div class="geraete" role="tablist" aria-label="Gerät">
-<button type="button" role="tab" id="t-iphone" aria-controls="iphone" aria-selected="true">iPhone</button>
-<button type="button" role="tab" id="t-mac" aria-controls="mac" aria-selected="false">Mac</button>
-<button type="button" role="tab" id="t-windows" aria-controls="windows" aria-selected="false">Windows</button>
+<button type="button" role="tab" id="t-iphone" aria-controls="iphone" aria-selected="true" aria-label="iPhone" title="iPhone"><span class="sym" aria-hidden="true">📱</span><span class="text">iPhone</span></button>
+<button type="button" role="tab" id="t-mac" aria-controls="mac" aria-selected="false" aria-label="Mac" title="Mac"><span class="sym" aria-hidden="true">💻</span><span class="text">Mac</span></button>
+<button type="button" role="tab" id="t-windows" aria-controls="windows" aria-selected="false" aria-label="Windows" title="Windows"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#0078d4"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#0078d4"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#0078d4"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#0078d4"/></svg></span><span class="text">Windows</span></button>
 </div>
 <main>
 <section class="teil" id="iphone" role="tabpanel" aria-labelledby="t-iphone"><img src="home-h-512.png" alt="Symbol Entwurf mit Haken">
