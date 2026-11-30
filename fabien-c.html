@@ -7,23 +7,40 @@
 <link rel="icon" type="image/png" href="home-c-512.png">
 <style>
 @font-face{font-family:"DM Sans";src:url("schrift.ttf") format("truetype");font-weight:100 1000;font-display:swap}
-:root{--db:#213954;--fb:#a8dbeb;--gruen:#b9d36c;--bg:#f2f4f6;--fg:#213954;--muted:#4d6176;--surface:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1824;--fg:#eef3f8;--muted:#b4c2d0;--surface:#17263a;color-scheme:dark}}
+:root{--db:#213954;--fb:#a8dbeb;--gruen:#b9d36c;--bg:#f2f4f6;--fg:#213954;--muted:#4d6176;--surface:#fff;--linie:#d5dbe2}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1824;--fg:#eef3f8;--muted:#b4c2d0;--surface:#17263a;--linie:#2e4560;color-scheme:dark}}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "DM Sans",Arial,sans-serif;
   padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
-main{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+main,.teil{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.teil[hidden]{display:none}
 img{width:120px;height:120px;border-radius:22.5%;box-shadow:0 2px 8px rgba(14,24,36,.3)}
 h1{margin:0;font-size:1.5rem}
 ol{margin:0;padding:16px 16px 16px 36px;text-align:left;background:var(--surface);border-radius:14px;display:flex;flex-direction:column;gap:6px;align-self:stretch}
-a{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--db);color:#fff;font-weight:700;text-decoration:none}
-@media (prefers-color-scheme:dark){a{background:var(--fb);color:var(--db)}}
+a{color:inherit}
+a.knopf,.zurueck-leiste a{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--db);color:#fff;font-weight:700;text-decoration:none}
+@media (prefers-color-scheme:dark){a.knopf,.zurueck-leiste a{background:var(--fb);color:var(--db)}}
+a.einfach{font-weight:700}
 p{margin:0;color:var(--muted);font-size:.9rem}
-.zurueck-leiste{max-width:440px;margin:0 auto 22px;display:flex;justify-content:flex-start}
+.zurueck-leiste{max-width:440px;margin:0 auto 18px;display:flex;justify-content:flex-start}
 .zurueck-leiste a{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:10px 18px 10px 14px}
-</style></head><body><nav class="zurueck-leiste"><a class="zurueck" href="https://claude.ai/artifact/JbMPxd7azx9pGZKtM6gaWe">‹ Zurück zur Aufgaben-Zentrale</a></nav><main>
-<img src="home-c-512.png" alt="Symbol C: Zentrale mit Projekten">
+/* Umschalter nach Hausregel: die gewählte Kapsel zwei Drittel, die anderen teilen sich den Rest */
+.geraete{max-width:440px;margin:0 auto 22px;display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--linie);border-radius:999px}
+.geraete button{flex:1 1 0;min-width:0;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--fg);font:700 16px "DM Sans",Arial,sans-serif;cursor:pointer;transition:flex-grow .25s}
+.geraete button[aria-selected="true"]{flex-grow:2.4;background:var(--db);color:#fff;cursor:default}
+@media (prefers-color-scheme:dark){.geraete button[aria-selected="true"]{background:var(--fb);color:var(--db)}}
+@media (max-width:420px){.geraete button{font-size:15px;padding:0 6px}}
+.geraete button:focus-visible{outline:2px solid var(--fb);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.geraete button{transition:none}}
+</style></head><body><nav class="zurueck-leiste"><a class="zurueck" href="https://claude.ai/artifact/JbMPxd7azx9pGZKtM6gaWe">‹ Zurück zur Aufgaben-Zentrale</a></nav>
+<main><img src="home-c-512.png" alt="Symbol Zentrale mit Projekten">
 <h1>Aufgaben-Zentrale auf den Home-Bildschirm</h1>
-<a id="laden" href="fabien-c.mobileconfig">Symbol laden</a>
+<a class="knopf" id="laden" href="fabien-c.mobileconfig">Symbol laden</a>
+<ol><li>Oben auf „Symbol laden“ tippen, dann „Erlauben“ und „Schließen“.</li>
+<li>Einstellungen öffnen, ganz oben „Profil geladen“ tippen.</li>
+<li>Rechts oben „Installieren“, Code des iPhones eingeben, noch zweimal „Installieren“, dann „Fertig“.</li>
+<li>Das neue Symbol „Aufgaben“ antippen und einmal bei Claude anmelden.</li></ol>
+<p>Das Symbol öffnet die Aufgaben-Zentrale ohne Browser-Leisten, wie die bisherige Web-App. Die alte mit dem
+Symbol von Claude kannst du danach löschen. Ein anderes Symbol ersetzt dieses, es gibt nie zwei.</p></main>
 <script>
 // GitHub Pages liefert die Datei ohne den Typ für Profile; Safari erkennt sie so nicht sicher. Darum mit dem richtigen
 // Typ neu verpacken. Klappt das nicht, lädt der Link die Datei; in der App Dateien antippen wirkt genauso.
@@ -32,11 +49,20 @@ document.getElementById("laden").addEventListener("click", async e => {
     location.href = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "application/x-apple-aspen-config" })); }
   catch { location.href = "fabien-c.mobileconfig"; }
 });
+// Umschalter: Gerät aus der Adresse, sonst das, auf dem die Seite läuft; Pfeiltasten wechseln
+const knoepfe = [...document.querySelectorAll(".geraete button")];
+function zeige(id, merken){
+  if (!knoepfe.length) return;
+  for (const k of knoepfe) { const an = k.getAttribute("aria-controls") === id; k.setAttribute("aria-selected", String(an)); k.tabIndex = an ? 0 : -1;
+    document.getElementById(k.getAttribute("aria-controls")).hidden = !an; }
+  if (merken) history.replaceState(null, "", "#" + id);
+}
+const ua = navigator.userAgent, ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+const geraet = /iPhone|iPad|iPod/.test(ua) || ipad ? "iphone" : /Mac/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "iphone";
+const aus = location.hash.slice(1);
+zeige(["iphone", "mac", "windows"].includes(aus) ? aus : geraet, false);
+knoepfe.forEach((k, i) => { k.onclick = () => zeige(k.getAttribute("aria-controls"), true);
+  k.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; const n = knoepfe[(i + d + knoepfe.length) % knoepfe.length]; n.click(); n.focus(); }; });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (["iphone", "mac", "windows"].includes(h)) zeige(h, false); });
 </script>
-<ol><li>Oben auf „Symbol laden“ tippen, dann „Erlauben“ und „Schließen“.</li>
-<li>Einstellungen öffnen, ganz oben „Profil geladen“ tippen.</li>
-<li>Rechts oben „Installieren“, Code des iPhones eingeben, noch zweimal „Installieren“, dann „Fertig“.</li>
-<li>Das neue Symbol „Aufgaben“ antippen und einmal bei Claude anmelden.</li></ol>
-<p>Das Symbol öffnet die Aufgaben-Zentrale ohne Browser-Leisten, wie die bisherige Web-App. Die alte mit dem
-Symbol von Claude kannst du danach löschen. Ein anderes Symbol ersetzt dieses, es gibt nie zwei.</p>
-</main></body></html>
+</body></html>

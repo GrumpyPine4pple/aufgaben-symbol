@@ -7,23 +7,63 @@
 <link rel="icon" type="image/png" href="home-g-512.png">
 <style>
 @font-face{font-family:"DM Sans";src:url("schrift.ttf") format("truetype");font-weight:100 1000;font-display:swap}
-:root{--db:#213954;--fb:#a8dbeb;--gruen:#b9d36c;--bg:#f2f4f6;--fg:#213954;--muted:#4d6176;--surface:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1824;--fg:#eef3f8;--muted:#b4c2d0;--surface:#17263a;color-scheme:dark}}
+:root{--db:#213954;--fb:#a8dbeb;--gruen:#b9d36c;--bg:#f2f4f6;--fg:#213954;--muted:#4d6176;--surface:#fff;--linie:#d5dbe2}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1824;--fg:#eef3f8;--muted:#b4c2d0;--surface:#17263a;--linie:#2e4560;color-scheme:dark}}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "DM Sans",Arial,sans-serif;
   padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
-main{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+main,.teil{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.teil[hidden]{display:none}
 img{width:120px;height:120px;border-radius:22.5%;box-shadow:0 2px 8px rgba(14,24,36,.3)}
 h1{margin:0;font-size:1.5rem}
 ol{margin:0;padding:16px 16px 16px 36px;text-align:left;background:var(--surface);border-radius:14px;display:flex;flex-direction:column;gap:6px;align-self:stretch}
-a{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--db);color:#fff;font-weight:700;text-decoration:none}
-@media (prefers-color-scheme:dark){a{background:var(--fb);color:var(--db)}}
+a{color:inherit}
+a.knopf,.zurueck-leiste a{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--db);color:#fff;font-weight:700;text-decoration:none}
+@media (prefers-color-scheme:dark){a.knopf,.zurueck-leiste a{background:var(--fb);color:var(--db)}}
+a.einfach{font-weight:700}
 p{margin:0;color:var(--muted);font-size:.9rem}
-.zurueck-leiste{max-width:440px;margin:0 auto 22px;display:flex;justify-content:flex-start}
+.zurueck-leiste{max-width:440px;margin:0 auto 18px;display:flex;justify-content:flex-start}
 .zurueck-leiste a{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:10px 18px 10px 14px}
-</style></head><body><nav class="zurueck-leiste"><a class="zurueck" href="https://claude.ai/artifact/15iNZZM6a1f89rPp13J3uQ">‹ Zurück zu Obeya</a></nav><main>
-<img src="home-g-512.png" alt="Symbol G: Halb und halb">
+/* Umschalter nach Hausregel: die gewählte Kapsel zwei Drittel, die anderen teilen sich den Rest */
+.geraete{max-width:440px;margin:0 auto 22px;display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--linie);border-radius:999px}
+.geraete button{flex:1 1 0;min-width:0;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--fg);font:700 16px "DM Sans",Arial,sans-serif;cursor:pointer;transition:flex-grow .25s}
+.geraete button[aria-selected="true"]{flex-grow:2.4;background:var(--db);color:#fff;cursor:default}
+@media (prefers-color-scheme:dark){.geraete button[aria-selected="true"]{background:var(--fb);color:var(--db)}}
+@media (max-width:420px){.geraete button{font-size:15px;padding:0 6px}}
+.geraete button:focus-visible{outline:2px solid var(--fb);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.geraete button{transition:none}}
+</style></head><body><nav class="zurueck-leiste"><a class="zurueck" href="https://claude.ai/artifact/15iNZZM6a1f89rPp13J3uQ">‹ Zurück zu Obeya</a></nav>
+<div class="geraete" role="tablist" aria-label="Gerät">
+<button type="button" role="tab" id="t-iphone" aria-controls="iphone" aria-selected="true">iPhone</button>
+<button type="button" role="tab" id="t-mac" aria-controls="mac" aria-selected="false">Mac</button>
+<button type="button" role="tab" id="t-windows" aria-controls="windows" aria-selected="false">Windows</button>
+</div>
+<main>
+<section class="teil" id="iphone" role="tabpanel" aria-labelledby="t-iphone"><img src="home-g-512.png" alt="Symbol Halb und halb">
 <h1>Obeya auf den Home-Bildschirm</h1>
-<a id="laden" href="home-g.mobileconfig">Symbol laden</a>
+<a class="knopf" id="laden" href="home-g.mobileconfig">Symbol laden</a>
+<ol><li>Oben auf „Symbol laden“ tippen, dann „Erlauben“ und „Schließen“.</li>
+<li>Einstellungen öffnen, ganz oben „Profil geladen“ tippen.</li>
+<li>Rechts oben „Installieren“, Code des iPhones eingeben, noch zweimal „Installieren“, dann „Fertig“.</li>
+<li>Das neue Symbol „Obeya“ antippen und einmal bei Claude anmelden.</li></ol>
+<p>Das Symbol öffnet Obeya ohne Browser-Leisten, wie die bisherige Web-App. Die alte mit dem
+Symbol von Claude kannst du danach löschen. Ein anderes Symbol ersetzt dieses, es gibt nie zwei.</p></section>
+<section class="teil" id="mac" role="tabpanel" aria-labelledby="t-mac" hidden><img src="home-g-512.png" alt="Symbol Halb und halb">
+<h1>Obeya im Dock am Mac</h1>
+<a class="knopf" href="home-g-512.png" download="Obeya-Symbol.png">Bild laden</a>
+<ol><li>Oben auf „Bild laden“ klicken; das Symbol landet unter „Downloads“.</li>
+<li>In Safari <a class="einfach" href="https://claude.ai/artifact/15iNZZM6a1f89rPp13J3uQ">Obeya</a> öffnen und bei Claude angemeldet sein.</li>
+<li>In der Menüleiste „Ablage“, dann „Zum Dock hinzufügen“.</li>
+<li>Im Fenster auf das kleine Symbol links klicken, „Downloads“ wählen und das geladene Bild nehmen; Name „Obeya“, dann „Hinzufügen“.</li></ol>
+<p>Obeya liegt dann mit diesem Symbol im Dock und öffnet sich als eigenes Fenster ohne Browser-Leisten.</p></section>
+<section class="teil" id="windows" role="tabpanel" aria-labelledby="t-windows" hidden><img src="home-obeya-512.png" alt="Symbol Obeya">
+<h1>Obeya als App am Windows-Rechner</h1>
+<a class="knopf" href="Obeya-einrichten.cmd" download="Obeya-einrichten.cmd">Datei laden</a>
+<ol><li>Auf „Datei laden“ klicken. Fragt der Browser nach, „Behalten“ wählen.</li>
+<li>Die Datei unter „Downloads“ doppelt anklicken. Kommt „Der Computer wurde durch Windows geschützt“: „Weitere Informationen“, dann „Trotzdem ausführen“.</li>
+<li>Ein schwarzes Fenster meldet „Fertig“, Obeya öffnet sich als App. Im schwarzen Fenster eine Taste drücken.</li>
+<li>Auf dem Schreibtisch liegt „Obeya“ mit diesem Symbol (die alte Verknüpfung „Aufgaben-Zentrale“ ist weg). Für die Taskleiste: ein altes Symbol dort per Rechtsklick „Von Taskleiste lösen“, dann Rechtsklick auf das neue Symbol auf dem Schreibtisch, „An Taskleiste anheften“ (unter Windows 11 erst „Weitere Optionen anzeigen“).</li></ol>
+<p>Die Datei legt nur die Verknüpfung an und öffnet Obeya in Edge ohne Browser-Leisten. Sie bringt immer das Symbol von Obeya mit.</p></section>
+</main>
 <script>
 // GitHub Pages liefert die Datei ohne den Typ für Profile; Safari erkennt sie so nicht sicher. Darum mit dem richtigen
 // Typ neu verpacken. Klappt das nicht, lädt der Link die Datei; in der App Dateien antippen wirkt genauso.
@@ -32,12 +72,20 @@ document.getElementById("laden").addEventListener("click", async e => {
     location.href = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "application/x-apple-aspen-config" })); }
   catch { location.href = "home-g.mobileconfig"; }
 });
+// Umschalter: Gerät aus der Adresse, sonst das, auf dem die Seite läuft; Pfeiltasten wechseln
+const knoepfe = [...document.querySelectorAll(".geraete button")];
+function zeige(id, merken){
+  if (!knoepfe.length) return;
+  for (const k of knoepfe) { const an = k.getAttribute("aria-controls") === id; k.setAttribute("aria-selected", String(an)); k.tabIndex = an ? 0 : -1;
+    document.getElementById(k.getAttribute("aria-controls")).hidden = !an; }
+  if (merken) history.replaceState(null, "", "#" + id);
+}
+const ua = navigator.userAgent, ipad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+const geraet = /iPhone|iPad|iPod/.test(ua) || ipad ? "iphone" : /Mac/.test(ua) ? "mac" : /Windows/.test(ua) ? "windows" : "iphone";
+const aus = location.hash.slice(1);
+zeige(["iphone", "mac", "windows"].includes(aus) ? aus : geraet, false);
+knoepfe.forEach((k, i) => { k.onclick = () => zeige(k.getAttribute("aria-controls"), true);
+  k.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; const n = knoepfe[(i + d + knoepfe.length) % knoepfe.length]; n.click(); n.focus(); }; });
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (["iphone", "mac", "windows"].includes(h)) zeige(h, false); });
 </script>
-<ol><li>Oben auf „Symbol laden“ tippen, dann „Erlauben“ und „Schließen“.</li>
-<li>Einstellungen öffnen, ganz oben „Profil geladen“ tippen.</li>
-<li>Rechts oben „Installieren“, Code des iPhones eingeben, noch zweimal „Installieren“, dann „Fertig“.</li>
-<li>Das neue Symbol „Obeya“ antippen und einmal bei Claude anmelden.</li></ol>
-<p>Das Symbol öffnet Obeya ohne Browser-Leisten, wie die bisherige Web-App. Die alte mit dem
-Symbol von Claude kannst du danach löschen. Ein anderes Symbol ersetzt dieses, es gibt nie zwei.</p>
-<p>Am Rechner: Die Verknüpfung „${f.name}“ mit diesem Symbol legt Claude auf den Schreibtisch.</p>
-</main></body></html>
+</body></html>
