@@ -68,5 +68,15 @@ zeige(["iphone", "mac", "windows"].includes(aus) ? aus : geraet, false);
 knoepfe.forEach((k, i) => { k.onclick = () => zeige(k.getAttribute("aria-controls"), true);
   k.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; const n = knoepfe[(i + d + knoepfe.length) % knoepfe.length]; n.click(); n.focus(); }; });
 addEventListener("hashchange", () => { const h = location.hash.slice(1); if (["iphone", "mac", "windows"].includes(h)) zeige(h, false); });
+// Zurück (David, 30.11.2026: der Knopf führte in die Claude-App statt in die App auf dem Home-Bildschirm): erst dieses
+// Fenster schließen, dann bist du wieder dort, woher du kamst (App auf dem Home-Bildschirm, Claude-App, Browser);
+// geht das nicht, eine Seite zurück; erst wenn es keine gibt, die Adresse öffnen.
+document.querySelector(".zurueck").addEventListener("click", e => {
+  e.preventDefault();
+  const ziel = e.currentTarget.href;
+  try { window.close(); } catch (x) {}
+  setTimeout(() => { if (document.hidden) return; history.back();
+    setTimeout(() => { if (!document.hidden) location.href = ziel; }, 400); }, 300);
+});
 </script>
 </body></html>
